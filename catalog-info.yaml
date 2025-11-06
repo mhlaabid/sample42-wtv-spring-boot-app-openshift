@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample42-wtv-spring-boot-app-openshift
+  title: sample42-wtv-spring-boot-app-openshift
+  annotations:
+    janus-idp.io/tekton: sample42-wtv-spring-boot-app-openshift
+    tektonci/build-namespace: demo
+    tekton.dev/cicd : "true"
+    quay.io/repository-slug: pminkows/sample42-wtv-spring-boot-app-openshift
+    github.com/project-slug: mhlaabid/sample42-wtv-spring-boot-app-openshift
+    sonarqube.org/project-key: mhlaabid_sample42-wtv-spring-boot-app-openshift
+    backstage.io/kubernetes-id: sample42-wtv-spring-boot-app-openshift
+    backstage.io/techdocs-ref: dir:.
+    argocd/app-name: sample42-wtv-spring-boot-app-openshift
+    prometheus.io/rule: container_memory_usage_bytes{pod=~"sample42-wtv-spring-boot-app-openshift-.*"}|pod,rate(container_cpu_usage_seconds_total{pod=~"sample42-wtv-spring-boot-app-openshift-.*"}[5m])|pod
+  links:
+    - url: https://devspaces.apps.piomin.eastus.aroapp.io#https://github.com/mhlaabid/sample42-wtv-spring-boot-app-openshift
+      title: 🚀 Develop App
+      icon: launch
+  tags:
+    - spring-boot
+    - java
+    - maven
+    - tekton
+    - argocd
+    - renovate
+    - sonarqube
+spec:
+  type: service
+  owner: piomin
+  lifecycle: experimental
